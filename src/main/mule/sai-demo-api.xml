@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="a0464bce-acdc-4989-ac0e-4efddac2a819" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="sai-demo-apiFlow" doc:id="92a9c756-bf36-45ae-93a8-66c408757ef5" >
+		<http:listener doc:name="Listener" doc:id="c3fda286-03e6-4fb5-bc93-52a34f60affe" config-ref="HTTP_Listener_config" path="/test"/>
+		<logger level="INFO" doc:name="Logger" doc:id="ab297a54-404c-4f33-bf99-235c128d45a6" message="------start-------"/>
+		<ee:transform doc:name="Transform Message" doc:id="84c29b19-ad53-4d49-a270-607a992e9de4">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "hello"
+}]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="variableone" ><![CDATA[10]]></ee:set-variable>
+				<ee:set-variable variableName="variabletwo" ><![CDATA[20]]></ee:set-variable>
+				<ee:set-variable variableName="variablethree" ><![CDATA[30]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="14655bcf-8237-4204-8b5c-be805bf3e074" message="------end----"/>
+	</flow>
+</mule>
